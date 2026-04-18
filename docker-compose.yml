@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: mambl
+    ports:
+      - "5432:5432"
+    volumes:
+      - mambl_db:/var/lib/postgresql/data
+
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    environment:
+      NODE_ENV: development
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    volumes:
+      - ./:/app
+      - mambl_node_modules:/app/node_modules
+    command: sh -lc "npm ci && npx prisma generate && npx prisma db push && npm run dev"
+
+volumes:
+  mambl_db:
+  mambl_node_modules:

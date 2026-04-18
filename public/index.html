@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MAMB Santa — Конструктор</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">MAMB</div>
+      <div class="title">
+        <div class="h1">Secret Santa — конструктор подарка</div>
+        <div class="sub">Меню подтягивается из Presto через /menu/active</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnSync" class="btn ghost">Синхронизировать меню</button>
+      <a class="btn ghost" href="/health" target="_blank">health</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Выбери основу</h2>
+      <div id="bases" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>2) Выбери топпинги</h2>
+      <div id="toppings" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>3) Выбери украшения</h2>
+      <div id="decor" class="list"></div>
+    </section>
+
+    <aside class="card sidebar">
+      <h2>Заказ</h2>
+      <div id="meta" class="meta">
+        <label>Телефон дарителя*<input id="donorPhone" placeholder="+7..." /></label>
+        <label>Имя дарителя<input id="donorName" placeholder="Илья" /></label>
+        <label>TG ник дарителя<input id="donorTg" placeholder="@mambl" /></label>
+
+        <hr>
+
+        <label>Имя получателя<input id="recName" placeholder="Даша" /></label>
+        <label>Телефон получателя<input id="recPhone" placeholder="+7..." /></label>
+        <label>Сообщение получателю<textarea id="giftMsg" rows="3" placeholder="Напиши тёплое сообщение..."></textarea></label>
+      </div>
+
+      <div class="summary">
+        <div class="row"><span>Позиций</span><b id="sumCount">0</b></div>
+        <div class="row"><span>Сумма</span><b id="sumCost">0</b></div>
+      </div>
+
+      <button id="btnCreate" class="btn primary">Создать заказ</button>
+      <button id="btnSend" class="btn" disabled>Отправить на кухню (Presto)</button>
+
+      <div id="result" class="result"></div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
